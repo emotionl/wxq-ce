@@ -7,7 +7,7 @@ export function Topbar({ onOpenRules }: TopbarProps) {
     <header className="topbar">
       <a className="brand" href="#top" aria-label="返回顶部">
         <span className="brand-mark" aria-hidden="true">
-          <span>兔</span>
+          <img src="/icon.svg" alt="" />
         </span>
         <span className="brand-copy">
           <strong>万象棋 · 月兔罗盘</strong>

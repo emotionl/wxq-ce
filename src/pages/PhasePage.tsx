@@ -19,6 +19,7 @@ import {
   type Lineup,
   type PhaseKey,
 } from "../data/lineups";
+import { usePhaseSeo } from "../hooks/usePhaseSeo";
 import { resolvePhaseState } from "../router";
 
 function useMediaQuery(query: string) {
@@ -82,6 +83,8 @@ export function PhasePage() {
     )
       ? candidate
       : null;
+
+  usePhaseSeo(phase, activeLineup);
 
   const showToast = (message: string) => {
     window.clearTimeout(toastTimer.current);
