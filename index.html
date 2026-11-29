@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="嫦小娥分阶段阵容罗盘：按前期、中期、后期与起手英雄筛选王者万象棋阵容。"
+    />
+    <title>嫦小娥 · 阵容罗盘</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <span class="backdrop-orb backdrop-orb-a"></span>
+      <span class="backdrop-orb backdrop-orb-b"></span>
+      <span class="backdrop-grid"></span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark" aria-hidden="true">
+          <span>兔</span>
+        </span>
+        <span class="brand-copy">
+          <strong>万象棋 · 月兔罗盘</strong>
+          <small>嫦小娥分阶段阵容指南</small>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <span class="version-chip"><i aria-hidden="true"></i> 11 月版本</span>
+        <button class="ghost-button" id="openRules" type="button">
+          先看三条铁律
+        </button>
+      </div>
+    </header>
+
+    <main class="app-shell" id="top">
+      <aside class="rail">
+        <div class="rail-heading">
+          <span class="eyebrow">ROUTE MAP</span>
+          <h1>先定阶段，<br />再选路线。</h1>
+          <p>
+            嫦小娥不是固定阵容。同一张开局牌，到了中期可能走向完全不同的主 C。
+          </p>
+        </div>
+
+        <nav class="stage-nav" aria-label="对局阶段">
+          <button
+            class="stage-button is-active"
+            data-stage="early"
+            type="button"
+            aria-pressed="true"
+          >
+            <span class="stage-index">01</span>
+            <span class="stage-copy">
+              <strong>前期</strong>
+              <small>1–3 回合 · 定起手</small>
+            </span>
+            <span class="stage-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button
+            class="stage-button"
+            data-stage="mid"
+            type="button"
+            aria-pressed="false"
+          >
+            <span class="stage-index">02</span>
+            <span class="stage-copy">
+              <strong>中期</strong>
+              <small>4–7 回合 · 定主 C</small>
+            </span>
+            <span class="stage-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button
+            class="stage-button"
+            data-stage="late"
+            type="button"
+            aria-pressed="false"
+          >
+            <span class="stage-index">03</span>
+            <span class="stage-copy">
+              <strong>后期</strong>
+              <small>8 回合后 · 定上限</small>
+            </span>
+            <span class="stage-arrow" aria-hidden="true">↗</span>
+          </button>
+        </nav>
+
+        <div class="rail-note">
+          <div class="note-mark" aria-hidden="true">月</div>
+          <div>
+            <span>核心节奏</span>
+            <p>
+              小菟每回合直接丢；场上有 4 人再交送福；6 级后通常先大后小。
+            </p>
+          </div>
+        </div>
+
+        <p class="rail-disclaimer">
+          非官方攻略工具。阵容强度会随版本与段位变化。
+        </p>
+      </aside>
+
+      <section class="workspace">
+        <section class="stage-hero" aria-labelledby="stageTitle">
+          <div class="stage-hero-copy">
+            <div class="eyebrow-row">
+              <span class="eyebrow" id="stageKicker">STAGE 01 · 定起手</span>
+              <span class="round-pill" id="stageRounds">1–3 回合</span>
+            </div>
+            <h2 id="stageTitle">先把等级种子种下</h2>
+            <p id="stageLead">
+              这阶段不追求阵容成型，只需要让少数几张牌吃满小菟，并保住血线。
+            </p>
+          </div>
+          <div class="stage-metrics" id="stageMetrics"></div>
+        </section>
+
+        <section class="picker-panel" aria-labelledby="heroPickerTitle">
+          <div class="section-heading picker-heading">
+            <div>
+              <span class="eyebrow">YOUR OPENING</span>
+              <h3 id="heroPickerTitle">现在手里有谁？</h3>
+            </div>
+            <p>点一张关键牌，只显示这一阶段能走通的路线。</p>
+          </div>
+          <div class="hero-chips" id="heroChips" role="group" aria-label="开局英雄筛选"></div>
+        </section>
+
+        <div class="route-grid">
+          <section class="lineup-column" aria-labelledby="lineupTitle">
+            <div class="section-heading lineup-heading">
+              <div>
+                <span class="eyebrow">MATCHED ROUTES</span>
+                <h3 id="lineupTitle">匹配路线</h3>
+              </div>
+              <span class="result-count" id="resultCount" aria-live="polite"></span>
+            </div>
+            <div class="lineup-list" id="lineupList" role="list"></div>
+          </section>
+
+          <section class="detail-column" aria-labelledby="detailTitle">
+            <div class="detail-panel" id="detailPanel" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <footer class="app-footer">
+          <p>
+            节奏与装备参考 11 月社区攻略及官方阵容图整理；同名英雄以游戏内实际卡池为准。
+          </p>
+          <span>WANXIANGQI · CHANGXIAOE COMPASS</span>
+        </footer>
+      </section>
+    </main>
+
+    <dialog class="rules-dialog" id="rulesDialog" aria-labelledby="rulesTitle">
+      <div class="rules-top">
+        <span class="eyebrow">THE THREE RULES</span>
+        <button class="icon-button" id="closeRules" type="button" aria-label="关闭">
+          ×
+        </button>
+      </div>
+      <h2 id="rulesTitle">嫦小娥的三条铁律</h2>
+      <ol class="rules-list">
+        <li>
+          <span>01</span>
+          <div>
+            <strong>小菟从第一回合就丢</strong>
+            <p>每用一次，下一次加得更多。留着不用，等于永久少一截等级。</p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <strong>送福等四个人再交</strong>
+            <p>它随机强化 4 人。4 人阵全员吃满，人越多越容易稀释。</p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <strong>主 C 比羁绊更值钱</strong>
+            <p>先确定谁吃等级、谁拿关键装，再决定补什么阵营与功能牌。</p>
+          </div>
+        </li>
+      </ol>
+      <button class="primary-button dialog-action" id="startChoosing" type="button">
+        开始选路线
+      </button>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
