@@ -60,6 +60,7 @@ export function LineupCard({
               <b>{lineup.size}</b>
             </span>
             <span>难度 {lineup.difficulty}</span>
+            <span className="mobile-card-action">展开</span>
             <span className="card-arrow" aria-hidden="true">
               ↗
             </span>

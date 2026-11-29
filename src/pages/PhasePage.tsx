@@ -18,6 +18,22 @@ import {
 } from "../data/lineups";
 import { resolvePhaseState } from "../router";
 
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(query).matches
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const update = () => setMatches(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, [query]);
+
+  return matches;
+}
+
 const routeText = (lineup: Lineup, phase: PhaseKey) => {
   const meta = phaseMeta[phase];
   const content = lineup.phase[phase];
@@ -39,9 +55,12 @@ export function PhasePage() {
   const search = useSearch({ from: "/phase/$phase" });
   const navigate = useNavigate({ from: "/phase/$phase" });
   const detailRef = useRef<HTMLDivElement>(null);
+  const mobileDetailRef = useRef<HTMLDivElement>(null);
+  const mobileSheetRef = useRef<HTMLDialogElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const toastTimer = useRef<number | undefined>(undefined);
   const [toast, setToast] = useState({ message: "", visible: false });
+  const isMobile = useMediaQuery("(max-width: 840px)");
 
   const phase: PhaseKey = isPhaseKey(params.phase) ? params.phase : "early";
   const resolved = resolvePhaseState(phase, search);
@@ -92,13 +111,10 @@ export function PhasePage() {
       },
     });
 
-    if (window.matchMedia("(max-width: 840px)").matches) {
+    if (isMobile) {
       window.setTimeout(() => {
-        detailRef.current?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }, 50);
+        mobileSheetRef.current?.showModal();
+      }, 40);
     }
   };
 
@@ -189,14 +205,16 @@ export function PhasePage() {
               </div>
             </section>
 
-            <section className="detail-column" aria-labelledby="detailTitle">
-              <LineupDetail
-                lineup={activeLineup}
-                phase={phase}
-                panelRef={detailRef}
-                onCopy={() => void copyCurrentRoute()}
-              />
-            </section>
+            {!isMobile ? (
+              <section className="detail-column" aria-labelledby="detailTitle">
+                <LineupDetail
+                  lineup={activeLineup}
+                  phase={phase}
+                  panelRef={detailRef}
+                  onCopy={() => void copyCurrentRoute()}
+                />
+              </section>
+            ) : null}
           </div>
 
           <footer className="app-footer">
@@ -213,6 +231,46 @@ export function PhasePage() {
         onClose={() => dialogRef.current?.close()}
         onStartChoosing={() => dialogRef.current?.close()}
       />
+
+      {isMobile ? (
+        <dialog
+          className="mobile-detail-sheet"
+          ref={mobileSheetRef}
+          aria-labelledby="detailTitle"
+        >
+          <div className="mobile-detail-shell">
+            <div className="mobile-detail-bar">
+              <button
+                className="mobile-sheet-back"
+                type="button"
+                onClick={() => mobileSheetRef.current?.close()}
+              >
+                <span aria-hidden="true">←</span>
+                返回路线
+              </button>
+              <span className="mobile-sheet-stage">
+                {phaseMeta[phase].index} · {phaseMeta[phase].pathTitle}
+              </span>
+              <button
+                className="mobile-sheet-close"
+                type="button"
+                aria-label="关闭阵容详情"
+                onClick={() => mobileSheetRef.current?.close()}
+              >
+                ×
+              </button>
+            </div>
+            <div className="mobile-detail-content">
+              <LineupDetail
+                lineup={activeLineup}
+                phase={phase}
+                panelRef={mobileDetailRef}
+                onCopy={() => void copyCurrentRoute()}
+              />
+            </div>
+          </div>
+        </dialog>
+      ) : null}
 
       <div
         className={`toast ${toast.visible ? "is-visible" : ""}`}
