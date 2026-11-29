@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { CSSProperties, RefObject } from "react";
 import {
   getFirstCharacter,
@@ -22,6 +23,12 @@ export function LineupDetail({
   onCopy,
   onShowEarly,
 }: LineupDetailProps) {
+  const [showPivot, setShowPivot] = useState(false);
+
+  useEffect(() => {
+    setShowPivot(false);
+  }, [lineup?.id, phase]);
+
   if (!lineup) {
     return (
       <div
@@ -84,7 +91,27 @@ export function LineupDetail({
               </span>
               <strong>{lineup.name}</strong>
             </div>
-            <p>未按此前置开局时，按中途变阵处理，资源衔接会不同。</p>
+            <div className="route-origin-footer">
+              <p>未按此前置开局时，按中途变阵处理，资源衔接会不同。</p>
+              <button
+                className="route-origin-check"
+                type="button"
+                aria-expanded={showPivot}
+                onClick={() => setShowPivot((current) => !current)}
+              >
+                {showPivot ? "收起变阵说明" : `我前期不是${openingHero}`}
+              </button>
+            </div>
+            {showPivot ? (
+              <div className="route-pivot-note">
+                <strong>按中途变阵重新计算</strong>
+                <p>
+                  你不会继承{openingHero}
+                  标准开局的等级与装备节奏。请从当前回合已有的主 C
+                  与关键装重新判断，不要为了补前置卖掉已经成型的主 C。
+                </p>
+              </div>
+            ) : null}
           </div>
         ) : null}
 

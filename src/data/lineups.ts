@@ -499,8 +499,32 @@ export type PhaseContent = Lineup["phase"][PhaseKey];
 
 export const phaseOrder = ["early", "mid", "late"] as const;
 
+export const PHASE_ROUNDS: Record<
+  PhaseKey,
+  { min: number; max: number; default: number }
+> = {
+  early: { min: 1, max: 3, default: 1 },
+  mid: { min: 4, max: 7, default: 4 },
+  late: { min: 8, max: 15, default: 8 },
+};
+
 export const isPhaseKey = (value: string): value is PhaseKey =>
   Object.hasOwn(phaseMeta, value);
+
+export const getPhaseForRound = (round: number): PhaseKey =>
+  round <= PHASE_ROUNDS.early.max
+    ? "early"
+    : round <= PHASE_ROUNDS.mid.max
+      ? "mid"
+      : "late";
+
+export const normalizeRoundForPhase = (
+  round: number,
+  phase: PhaseKey
+): number => {
+  const range = PHASE_ROUNDS[phase];
+  return Math.min(range.max, Math.max(range.min, Math.trunc(round)));
+};
 
 export const getLineup = (id: string | undefined): Lineup | undefined =>
   lineups.find((lineup) => lineup.id === id);

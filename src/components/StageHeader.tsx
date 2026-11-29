@@ -1,11 +1,18 @@
 import type { PhaseKey } from "../data/lineups";
 import { phaseMeta } from "../data/lineups";
+import { RoundStepper } from "./RoundStepper";
 
 type StageHeaderProps = {
   phase: PhaseKey;
+  round: number;
+  onRoundChange: (round: number) => void;
 };
 
-export function StageHeader({ phase }: StageHeaderProps) {
+export function StageHeader({
+  phase,
+  round,
+  onRoundChange,
+}: StageHeaderProps) {
   const meta = phaseMeta[phase];
 
   return (
@@ -15,9 +22,7 @@ export function StageHeader({ phase }: StageHeaderProps) {
           <span className="eyebrow" id="stageKicker">
             {meta.kicker}
           </span>
-          <span className="round-pill" id="stageRounds">
-            {meta.rounds}
-          </span>
+          <RoundStepper round={round} onChange={onRoundChange} />
         </div>
         <h2 id="stageTitle">{meta.title}</h2>
         <p id="stageLead">{meta.lead}</p>

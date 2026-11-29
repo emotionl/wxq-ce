@@ -8,7 +8,9 @@ import {
 import {
   getCompatibleLineups,
   isPhaseKey,
+  normalizeRoundForPhase,
   phaseMeta,
+  PHASE_ROUNDS,
   type PhaseKey,
 } from "./data/lineups";
 import { PhasePage } from "./pages/PhasePage";
@@ -16,12 +18,14 @@ import { PhasePage } from "./pages/PhasePage";
 export type PhaseSearch = {
   hero?: string;
   route?: string;
+  round?: number;
 };
 
 type ResolvedPhaseState = {
   hero: string | undefined;
   heroToken: string;
   lineupId: string | undefined;
+  round: number;
 };
 
 export function resolvePhaseState(
@@ -40,11 +44,16 @@ export function resolvePhaseState(
   const lineupId =
     compatible.find((lineup) => lineup.id === search.route)?.id ??
     compatible[0]?.id;
+  const round = normalizeRoundForPhase(
+    search.round ?? PHASE_ROUNDS[phase].default,
+    phase
+  );
 
   return {
     hero,
     heroToken: hero ?? "all",
     lineupId,
+    round,
   };
 }
 
@@ -75,6 +84,7 @@ const indexRoute = createRoute({
       search: {
         hero: "苏烈",
         route: "hailukong",
+        round: 1,
       },
     });
   },
@@ -92,6 +102,15 @@ const phaseRoute = createRoute({
       typeof search.route === "string" && search.route
         ? search.route
         : undefined,
+    round: (() => {
+      const value =
+        typeof search.round === "number"
+          ? search.round
+          : typeof search.round === "string"
+            ? Number(search.round)
+            : Number.NaN;
+      return Number.isFinite(value) ? Math.trunc(value) : undefined;
+    })(),
   }),
   beforeLoad: ({ params, search }) => {
     if (!isPhaseKey(params.phase)) {
@@ -101,6 +120,7 @@ const phaseRoute = createRoute({
         search: {
           hero: "苏烈",
           route: "hailukong",
+          round: 1,
         },
         replace: true,
       });
@@ -109,7 +129,8 @@ const phaseRoute = createRoute({
     const resolved = resolvePhaseState(params.phase, search);
     if (
       search.hero !== resolved.heroToken ||
-      search.route !== resolved.lineupId
+      search.route !== resolved.lineupId ||
+      search.round !== resolved.round
     ) {
       throw redirect({
         to: "/phase/$phase",
@@ -117,6 +138,7 @@ const phaseRoute = createRoute({
         search: {
           hero: resolved.heroToken,
           route: resolved.lineupId,
+          round: resolved.round,
         },
         replace: true,
       });
@@ -125,7 +147,28 @@ const phaseRoute = createRoute({
   component: PhasePage,
 });
 
-const routeTree = rootRoute.addChildren([indexRoute, phaseRoute]);
+const catchAllRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "$",
+  beforeLoad: () => {
+    throw redirect({
+      to: "/phase/$phase",
+      params: { phase: "early" },
+      search: {
+        hero: "苏烈",
+        route: "hailukong",
+        round: 1,
+      },
+      replace: true,
+    });
+  },
+});
+
+const routeTree = rootRoute.addChildren([
+  indexRoute,
+  phaseRoute,
+  catchAllRoute,
+]);
 
 export const router = createRouter({
   routeTree,

@@ -3,6 +3,7 @@ import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { HeroPicker } from "../components/HeroPicker";
 import { LineupCard } from "../components/LineupCard";
 import { LineupDetail } from "../components/LineupDetail";
+import { RouteBreadcrumb } from "../components/RouteBreadcrumb";
 import { RulesDialog } from "../components/RulesDialog";
 import { StageHeader } from "../components/StageHeader";
 import { StageRail } from "../components/StageRail";
@@ -11,7 +12,9 @@ import {
   getCompatibleLineups,
   getDefaultLineupId,
   getLineup,
+  getPhaseForRound,
   isPhaseKey,
+  PHASE_ROUNDS,
   phaseMeta,
   type Lineup,
   type PhaseKey,
@@ -69,6 +72,7 @@ export function PhasePage() {
 
   const phase: PhaseKey = isPhaseKey(params.phase) ? params.phase : "early";
   const resolved = resolvePhaseState(phase, search);
+  const round = resolved.round;
   const matches = getCompatibleLineups(phase, resolved.hero);
   const candidate = getLineup(resolved.lineupId);
   const activeLineup =
@@ -97,15 +101,24 @@ export function PhasePage() {
   const goToState = (
     nextPhase: PhaseKey,
     hero: string | undefined,
-    routeId?: string
+    routeId?: string,
+    roundOverride?: number
   ) => {
     const route = routeId ?? getDefaultLineupId(nextPhase, hero);
+    const range = PHASE_ROUNDS[nextPhase];
+    const requestedRound = roundOverride ?? round;
+    const nextRound =
+      requestedRound >= range.min && requestedRound <= range.max
+        ? requestedRound
+        : range.default;
+
     void navigate({
       to: "/phase/$phase",
       params: { phase: nextPhase },
       search: {
         hero: hero ?? "all",
         route,
+        round: nextRound,
       },
     });
   };
@@ -117,6 +130,7 @@ export function PhasePage() {
       search: {
         hero: resolved.heroToken,
         route: id,
+        round,
       },
     });
 
@@ -125,6 +139,28 @@ export function PhasePage() {
         mobileSheetRef.current?.showModal();
       }, 40);
     }
+  };
+
+  const changeRound = (nextRound: number) => {
+    const clampedRound = Math.min(15, Math.max(1, nextRound));
+    const nextPhase = getPhaseForRound(clampedRound);
+
+    if (activeLineup) {
+      goToState(
+        nextPhase,
+        getRouteHeroForPhase(activeLineup, nextPhase),
+        activeLineup.id,
+        clampedRound
+      );
+      return;
+    }
+
+    goToState(
+      nextPhase,
+      phaseMeta[nextPhase].heroes[0],
+      undefined,
+      clampedRound
+    );
   };
 
   const copyCurrentRoute = async () => {
@@ -170,7 +206,26 @@ export function PhasePage() {
         />
 
         <section className="workspace">
-          <StageHeader phase={phase} />
+          <StageHeader
+            phase={phase}
+            round={round}
+            onRoundChange={changeRound}
+          />
+          <RouteBreadcrumb
+            lineup={activeLineup}
+            phase={phase}
+            onSelectPhase={(nextPhase) => {
+              if (!activeLineup) {
+                goToState(nextPhase, phaseMeta[nextPhase].heroes[0]);
+                return;
+              }
+              goToState(
+                nextPhase,
+                getRouteHeroForPhase(activeLineup, nextPhase),
+                activeLineup.id
+              );
+            }}
+          />
           <HeroPicker
             phase={phase}
             activeHero={resolved.hero}
