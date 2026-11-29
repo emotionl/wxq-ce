@@ -921,6 +921,58 @@ a:focus-visible {
   padding: clamp(22px, 3vw, 32px);
 }
 
+.route-origin {
+  margin-bottom: 22px;
+  padding: 12px 13px;
+  border: 1px solid color-mix(in srgb, var(--route-accent, var(--gold)) 16%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--route-accent, var(--gold)) 5%, transparent);
+}
+
+.route-origin-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.route-origin-main > span:first-child {
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.route-origin button {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--route-accent, var(--gold)) 32%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--route-accent, var(--gold)) 9%, transparent);
+  color: color-mix(in srgb, var(--route-accent, var(--gold)) 82%, var(--text));
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.route-origin-arrow {
+  color: color-mix(in srgb, var(--route-accent, var(--gold)) 60%, var(--muted));
+}
+
+.route-origin strong {
+  color: var(--text-soft);
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.route-origin p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.55;
+}
+
 .phase-path {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1640,6 +1692,10 @@ a:focus-visible {
 
   .mobile-detail-content .detail-body {
     padding: 20px 18px 28px;
+  }
+
+  .route-origin button {
+    min-height: 44px;
   }
 }
 

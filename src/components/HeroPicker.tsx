@@ -25,9 +25,9 @@ export function HeroPicker({
       <div className="section-heading picker-heading">
         <div>
           <span className="eyebrow">YOUR OPENING</span>
-          <h3 id="heroPickerTitle">现在手里有谁？</h3>
+          <h3 id="heroPickerTitle">{meta.pickerTitle}</h3>
         </div>
-        <p>点一张关键牌，只显示这一阶段能走通的路线。</p>
+        <p>{meta.pickerHint}</p>
       </div>
 
       <div

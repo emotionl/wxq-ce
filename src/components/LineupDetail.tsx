@@ -12,6 +12,7 @@ type LineupDetailProps = {
   phase: PhaseKey;
   panelRef: RefObject<HTMLDivElement | null>;
   onCopy: () => void;
+  onShowEarly: () => void;
 };
 
 export function LineupDetail({
@@ -19,6 +20,7 @@ export function LineupDetail({
   phase,
   panelRef,
   onCopy,
+  onShowEarly,
 }: LineupDetailProps) {
   if (!lineup) {
     return (
@@ -49,6 +51,7 @@ export function LineupDetail({
   const meta = phaseMeta[phase];
   const content = lineup.phase[phase];
   const activeIndex = phaseOrder.indexOf(phase);
+  const openingHero = lineup.phase.early.heroes[0];
   const style = { "--route-accent": lineup.accent } as CSSProperties;
 
   return (
@@ -69,6 +72,22 @@ export function LineupDetail({
       </div>
 
       <div className="detail-body">
+        {phase !== "early" ? (
+          <div className="route-origin">
+            <div className="route-origin-main">
+              <span>攻略前置</span>
+              <button type="button" onClick={onShowEarly}>
+                {openingHero}开局
+              </button>
+              <span className="route-origin-arrow" aria-hidden="true">
+                →
+              </span>
+              <strong>{lineup.name}</strong>
+            </div>
+            <p>未按此前置开局时，按中途变阵处理，资源衔接会不同。</p>
+          </div>
+        ) : null}
+
         <div className="phase-path" aria-label="整局阶段">
           {phaseOrder.map((key, index) => {
             const nodeMeta = phaseMeta[key];

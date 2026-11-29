@@ -22,6 +22,7 @@ export function LineupCard({
 }: LineupCardProps) {
   const party = lineup.roles.slice(0, 4);
   const extra = Math.max(0, lineup.roles.length - 4);
+  const openingHero = lineup.phase.early.heroes[0];
   const style = { "--route-accent": lineup.accent } as CSSProperties;
 
   return (
@@ -40,7 +41,11 @@ export function LineupCard({
           </span>
           <div className="route-title-group">
             <h4>
-              {lineup.name} <span>{lineup.subtitle}</span>
+              {lineup.name}{" "}
+              <span>
+                {lineup.subtitle}
+                {phase !== "early" ? ` · 前置 ${openingHero}` : ""}
+              </span>
             </h4>
           </div>
           <span className="mini-tier">{lineup.tier}</span>

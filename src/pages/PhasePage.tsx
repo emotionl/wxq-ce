@@ -50,6 +50,11 @@ const routeText = (lineup: Lineup, phase: PhaseKey) => {
   ].join("\n");
 };
 
+const getRouteHeroForPhase = (lineup: Lineup, phase: PhaseKey) =>
+  lineup.phase[phase].heroes.find((hero) =>
+    phaseMeta[phase].heroes.includes(hero)
+  ) ?? phaseMeta[phase].heroes[0];
+
 export function PhasePage() {
   const params = useParams({ from: "/phase/$phase" });
   const search = useSearch({ from: "/phase/$phase" });
@@ -89,8 +94,12 @@ export function PhasePage() {
     []
   );
 
-  const goToState = (nextPhase: PhaseKey, hero: string | undefined) => {
-    const route = getDefaultLineupId(nextPhase, hero);
+  const goToState = (
+    nextPhase: PhaseKey,
+    hero: string | undefined,
+    routeId?: string
+  ) => {
+    const route = routeId ?? getDefaultLineupId(nextPhase, hero);
     void navigate({
       to: "/phase/$phase",
       params: { phase: nextPhase },
@@ -153,7 +162,10 @@ export function PhasePage() {
         <StageRail
           activePhase={phase}
           onSelectPhase={(nextPhase) => {
-            goToState(nextPhase, phaseMeta[nextPhase].heroes[0]);
+            const nextHero = activeLineup
+              ? getRouteHeroForPhase(activeLineup, nextPhase)
+              : phaseMeta[nextPhase].heroes[0];
+            goToState(nextPhase, nextHero, activeLineup?.id);
           }}
         />
 
@@ -212,6 +224,14 @@ export function PhasePage() {
                   phase={phase}
                   panelRef={detailRef}
                   onCopy={() => void copyCurrentRoute()}
+                  onShowEarly={() => {
+                    if (!activeLineup) return;
+                    goToState(
+                      "early",
+                      getRouteHeroForPhase(activeLineup, "early"),
+                      activeLineup.id
+                    );
+                  }}
                 />
               </section>
             ) : null}
@@ -266,6 +286,14 @@ export function PhasePage() {
                 phase={phase}
                 panelRef={mobileDetailRef}
                 onCopy={() => void copyCurrentRoute()}
+                onShowEarly={() => {
+                  if (!activeLineup) return;
+                  goToState(
+                    "early",
+                    getRouteHeroForPhase(activeLineup, "early"),
+                    activeLineup.id
+                  );
+                }}
               />
             </div>
           </div>

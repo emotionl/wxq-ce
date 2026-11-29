@@ -6,6 +6,8 @@ export const phaseMeta = {
     kicker: "STAGE 01 · 定起手",
     rounds: "1–3 回合",
     lead: "这阶段不追求阵容成型，只需要让少数几张牌吃满小菟，并保住血线。",
+    pickerTitle: "选择你的起手牌",
+    pickerHint: "点一张开局牌，看看它能延续到哪些阵容。",
     metrics: [
       ["1–2 人", "建议上场"],
       ["1 → 3 级", "棋手等级"],
@@ -18,6 +20,8 @@ export const phaseMeta = {
     title: "核心牌决定方向",
     pathTitle: "定主 C",
     kicker: "STAGE 02 · 定主 C",
+    pickerTitle: "确认你的主 C",
+    pickerHint: "点核心牌，查看这条路线的标准前置与后续打法。",
     lead: "进入拍卖与四阶卡池后，先认主 C，再决定还要不要补人口。别让随机加级继续平均撒出去。",
     rounds: "4–7 回合",
     metrics: [
@@ -32,6 +36,8 @@ export const phaseMeta = {
     title: "把等级滚成上限",
     pathTitle: "定终局",
     kicker: "STAGE 03 · 定终局",
+    pickerTitle: "选择终局核心",
+    pickerHint: "点核心牌，查看决赛圈如何收束和补强。",
     lead: "6 级、375 总等级与关键觉醒先后到达。此时要做的不是铺更多牌，而是把资源收束到一个能收割的核心。",
     rounds: "8 回合后",
     metrics: [
