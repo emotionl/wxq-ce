@@ -13,6 +13,7 @@ import {
   PHASE_ROUNDS,
   type PhaseKey,
 } from "./data/lineups";
+import { GuidePage } from "./pages/GuidePage";
 import { PhasePage } from "./pages/PhasePage";
 
 export type PhaseSearch = {
@@ -147,6 +148,12 @@ const phaseRoute = createRoute({
   component: PhasePage,
 });
 
+const guideRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/guide",
+  component: GuidePage,
+});
+
 const catchAllRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "$",
@@ -167,6 +174,7 @@ const catchAllRoute = createRoute({
 const routeTree = rootRoute.addChildren([
   indexRoute,
   phaseRoute,
+  guideRoute,
   catchAllRoute,
 ]);
 

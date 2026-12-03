@@ -172,7 +172,7 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: 34px;
+  height: 38px;
   padding: 0 13px;
   border: 1px solid rgba(121, 195, 167, 0.2);
   border-radius: 999px;
@@ -190,13 +190,20 @@ a:focus-visible {
 }
 
 .ghost-button {
+  display: inline-flex;
   min-height: 38px;
+  align-items: center;
+  justify-content: center;
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
   color: var(--text-soft);
   font-size: 12px;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     border-color 180ms ease,
@@ -208,6 +215,15 @@ a:focus-visible {
   border-color: rgba(220, 185, 126, 0.4);
   background: rgba(220, 185, 126, 0.06);
   color: var(--gold-bright);
+}
+
+.guide-link {
+  text-decoration: none;
+}
+
+.guide-link-short,
+.rules-label-short {
+  display: none;
 }
 
 .app-shell {
@@ -475,22 +491,31 @@ a:focus-visible {
 
 .round-stepper > span {
   display: inline-flex;
-  gap: 2px;
-  align-items: baseline;
+  gap: 4px;
+  align-items: center;
   padding: 0 8px;
   color: var(--muted);
+  line-height: 1;
 }
 
 .round-stepper small {
-  font-size: 8px;
+  display: inline-block;
+  font-size: 9px;
+  line-height: 1;
 }
 
 .round-stepper strong {
-  min-width: 16px;
+  display: inline-flex;
+  width: 22px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
   color: var(--gold-bright);
   font-family: var(--serif);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
   text-align: center;
 }
 
@@ -1930,6 +1955,11 @@ a:focus-visible {
 }
 
 @media (max-width: 560px) {
+  .topbar {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
   .brand-mark {
     width: 40px;
     height: 40px;
@@ -1951,6 +1981,20 @@ a:focus-visible {
     min-height: 44px;
     padding: 0 10px;
     font-size: 10px;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .guide-link-long,
+  .rules-label-long {
+    display: none;
+  }
+
+  .guide-link-short,
+  .rules-label-short {
+    display: inline;
   }
 
   .stage-button {

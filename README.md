@@ -26,12 +26,22 @@ npm run build
 - `/phase/early`
 - `/phase/mid`
 - `/phase/late`
+- `/guide`：焚决打法与 21 棋手克制速查
 
 阶段、起手英雄与当前阵容都保存在 URL search 参数中：
 
 ```text
 /phase/early?hero=苏烈&route=hailukong&round=1
 ```
+
+## Guide
+
+`/guide` 整合两份攻略文档：
+
+- 嫦小娥焚决上分打法
+- 王者万象棋 21 棋手阵容克制全攻略
+
+支持阶段切换、棋手搜索、七组筛选，以及桌面端侧栏和移动端详情弹层。
 
 默认使用 Browser History，Vercel 的 `vercel.json` 会把深层路径重写到 `index.html`。
 

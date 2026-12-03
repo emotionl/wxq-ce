@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+
 type TopbarProps = {
   onOpenRules: () => void;
 };
@@ -19,13 +21,18 @@ export function Topbar({ onOpenRules }: TopbarProps) {
         <span className="version-chip">
           <i aria-hidden="true" /> 11 月版本
         </span>
+        <Link className="ghost-button guide-link" to="/guide">
+          <span className="guide-link-long">焚决手册</span>
+          <span className="guide-link-short">手册</span>
+        </Link>
         <button
           className="ghost-button"
           id="openRules"
           type="button"
           onClick={onOpenRules}
         >
-          先看三条铁律
+          <span className="rules-label-long">先看三条铁律</span>
+          <span className="rules-label-short">铁律</span>
         </button>
       </div>
     </header>

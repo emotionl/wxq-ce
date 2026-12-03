@@ -86,6 +86,13 @@ export default defineConfig({
             url: "/phase/late",
             icons: [{ src: "/pwa-192x192.png", sizes: "192x192" }],
           },
+          {
+            name: "焚决与克制手册",
+            short_name: "对局手册",
+            description: "焚决打法、21 棋手克制与对位速查",
+            url: "/guide",
+            icons: [{ src: "/pwa-192x192.png", sizes: "192x192" }],
+          },
         ],
       },
       workbox: {
