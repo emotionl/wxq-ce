@@ -17,6 +17,18 @@ export function Topbar({ onOpenRules }: TopbarProps) {
         </span>
       </a>
 
+      <nav className="topbar-nav" aria-label="主导航">
+        <a className="topbar-nav-link is-active" href="#stageTitle">
+          阶段路线
+        </a>
+        <a className="topbar-nav-link" href="#lineupTitle">
+          阵容列表
+        </a>
+        <Link className="topbar-nav-link" to="/guide">
+          焚决手册
+        </Link>
+      </nav>
+
       <div className="topbar-actions">
         <span className="version-chip">
           <i aria-hidden="true" /> 11 月版本
@@ -26,7 +38,7 @@ export function Topbar({ onOpenRules }: TopbarProps) {
           <span className="guide-link-short">手册</span>
         </Link>
         <button
-          className="ghost-button"
+          className="primary-button topbar-primary"
           id="openRules"
           type="button"
           onClick={onOpenRules}

@@ -80,6 +80,16 @@ function GuideTopbar() {
           <small>焚决打法与对位手册</small>
         </span>
       </Link>
+
+      <nav className="topbar-nav" aria-label="主导航">
+        <Link className="topbar-nav-link" to="/">
+          阶段路线
+        </Link>
+        <Link className="topbar-nav-link is-active" to="/guide">
+          焚决手册
+        </Link>
+      </nav>
+
       <div className="topbar-actions">
         <Link className="ghost-button guide-back-link" to="/">
           <span aria-hidden="true">←</span>

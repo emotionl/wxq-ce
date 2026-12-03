@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { CSSProperties, RefObject } from "react";
+import type { RefObject } from "react";
 import {
   getFirstCharacter,
   phaseMeta,
@@ -35,7 +35,6 @@ export function LineupDetail({
         className="detail-panel"
         id="detailPanel"
         ref={panelRef}
-        style={{ "--route-accent": "#dcb97e" } as CSSProperties}
       >
         <div className="detail-header">
           <div className="detail-badges">
@@ -59,10 +58,9 @@ export function LineupDetail({
   const content = lineup.phase[phase];
   const activeIndex = phaseOrder.indexOf(phase);
   const openingHero = lineup.phase.early.heroes[0];
-  const style = { "--route-accent": lineup.accent } as CSSProperties;
 
   return (
-    <div className="detail-panel" id="detailPanel" ref={panelRef} style={style}>
+    <div className="detail-panel" id="detailPanel" ref={panelRef}>
       <div className="detail-header">
         <div className="detail-badges">
           <span className="detail-badge accent">

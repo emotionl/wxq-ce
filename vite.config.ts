@@ -28,8 +28,8 @@ export default defineConfig({
         display: "standalone",
         display_override: ["window-controls-overlay", "standalone", "minimal-ui"],
         orientation: "any",
-        background_color: "#07110e",
-        theme_color: "#07110e",
+        background_color: "#010102",
+        theme_color: "#010102",
         categories: ["games", "entertainment", "utilities"],
         prefer_related_applications: false,
         icons: [
