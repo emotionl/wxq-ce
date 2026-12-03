@@ -41,12 +41,17 @@ const setMeta = (
   element.content = content;
 };
 
-const useGuideSeo = () => {
+const useGuideSeo = (mode: GuideMode) => {
   useEffect(() => {
-    const title = "焚决打法与 21 棋手克制｜王者万象棋对局手册";
+    const isStrategy = mode === "strategy";
+    const title = isStrategy
+      ? "嫦小娥焚决上分打法｜王者万象棋对局手册"
+      : "21 棋手克制速查｜王者万象棋对局手册";
     const description =
-      "整合嫦小娥焚决上分打法与 21 棋手阵容克制：前期公式、中期冲本、后期博弈，以及按棋手搜索的对位速查。";
-    const canonical = new URL("/guide", window.location.origin).href;
+      isStrategy
+        ? "嫦小娥焚决上分打法：前期保节奏、中期冲 6 本、后期博弈变阵，以及核心装备分配与上分口诀。"
+        : "王者万象棋 21 棋手克制速查：按棋手、阵容、英雄或装备搜索常见阵容与对应克制方案。";
+    const canonical = new URL(`/${mode}`, window.location.origin).href;
 
     document.title = title;
     setMeta("name", "description", description);
@@ -65,36 +70,79 @@ const useGuideSeo = () => {
       document.head.appendChild(link);
     }
     link.href = canonical;
-  }, []);
+  }, [mode]);
 };
 
-function GuideTopbar() {
+const guideModeCopy: Record<
+  GuideMode,
+  {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    stats: Array<[number, string]>;
+  }
+> = {
+  strategy: {
+    eyebrow: "STRATEGY CODEX",
+    title: "焚决上分打法",
+    lead: "从开局觉醒到 6 本冲上限，把 1–5 / 6–11 / 12+ 回合的上分节奏整理成一套可直接执行的打法。",
+    stats: [
+      [strategyTabs.length, "个阶段"],
+      [openingChoices.length, "种开局"],
+      [itemRows.length, "组装备"],
+    ],
+  },
+  counter: {
+    eyebrow: "COUNTER CODEX",
+    title: "棋手克制速查",
+    lead: "按棋手、阵容或英雄搜索 21 位棋手的常见阵容与对应克制方案，快速完成赛前对位判断。",
+    stats: [
+      [counterMasters.length, "位棋手"],
+      [counterGroups.length, "组速查"],
+      [counterPrinciples.length, "条原则"],
+    ],
+  },
+};
+
+function GuideTopbar({ mode }: { mode: GuideMode }) {
+  const alternateMode = mode === "strategy" ? "counter" : "strategy";
+
   return (
     <header className="topbar guide-topbar">
-      <Link className="brand" to="/" aria-label="返回阵容罗盘">
+      <Link className="brand" to="/strategy" aria-label="返回焚决上分打法">
         <span className="brand-mark" aria-hidden="true">
           <img src="/icon.svg" alt="" />
         </span>
         <span className="brand-copy">
-          <strong>万象棋 · 月兔罗盘</strong>
+          <strong>万象棋 · 对局手册</strong>
           <small>焚决打法与对位手册</small>
         </span>
       </Link>
 
       <nav className="topbar-nav" aria-label="主导航">
-        <Link className="topbar-nav-link" to="/">
-          阶段路线
+        <Link
+          className={`topbar-nav-link ${mode === "strategy" ? "is-active" : ""}`}
+          to="/strategy"
+        >
+          焚决上分打法
         </Link>
-        <Link className="topbar-nav-link is-active" to="/guide">
-          焚决手册
+        <Link
+          className={`topbar-nav-link ${mode === "counter" ? "is-active" : ""}`}
+          to="/counter"
+        >
+          棋手克制
         </Link>
       </nav>
 
       <div className="topbar-actions">
-        <Link className="ghost-button guide-back-link" to="/">
-          <span aria-hidden="true">←</span>
-          <span className="guide-back-long">返回阵容罗盘</span>
-          <span className="guide-back-short">返回罗盘</span>
+        <span className="version-chip">
+          <i aria-hidden="true" /> 11 月版本
+        </span>
+        <Link
+          className="ghost-button guide-mode-switch"
+          to={alternateMode === "strategy" ? "/strategy" : "/counter"}
+        >
+          {alternateMode === "strategy" ? "焚决打法" : "棋手克制"}
         </Link>
       </div>
     </header>
@@ -542,62 +590,48 @@ function CounterLibrary() {
   );
 }
 
-export function GuidePage() {
-  const [mode, setMode] = useState<GuideMode>("strategy");
+export function GuidePage({ mode }: { mode: GuideMode }) {
   const [strategyTab, setStrategyTab] = useState<StrategyTab>("overview");
-  useGuideSeo();
+  const copy = guideModeCopy[mode];
+  useGuideSeo(mode);
 
   return (
     <>
-      <GuideTopbar />
+      <GuideTopbar mode={mode} />
       <main className="guide-shell" id="top">
         <section className="guide-hero">
           <div>
-            <span className="eyebrow">STRATEGY CODEX</span>
-            <h1>
-              焚决打法
-              <i aria-hidden="true">×</i>
-              21 棋手克制
-            </h1>
-            <p>
-              把上分公式和对位判断放在同一个页面：先看自己怎么打，再看遇到谁该怎么变。
-            </p>
+            <span className="eyebrow">{copy.eyebrow}</span>
+            <h1>{copy.title}</h1>
+            <p>{copy.lead}</p>
           </div>
           <div className="guide-hero-stats">
-            <span>
-              <strong>2</strong> 篇文档
-            </span>
-            <span>
-              <strong>21</strong> 位棋手
-            </span>
-            <span>
-              <strong>7</strong> 组速查
-            </span>
+            {copy.stats.map(([value, label]) => (
+              <span key={label}>
+                <strong>{value}</strong> {label}
+              </span>
+            ))}
           </div>
         </section>
 
-        <div className="guide-mode-tabs" role="tablist" aria-label="手册模式">
-          <button
+        <nav className="guide-mode-tabs" aria-label="手册页面">
+          <Link
             className={mode === "strategy" ? "is-active" : ""}
-            type="button"
-            role="tab"
-            aria-selected={mode === "strategy"}
-            onClick={() => setMode("strategy")}
+            to="/strategy"
+            aria-current={mode === "strategy" ? "page" : undefined}
           >
             <span>01</span>
             焚决上分打法
-          </button>
-          <button
+          </Link>
+          <Link
             className={mode === "counter" ? "is-active" : ""}
-            type="button"
-            role="tab"
-            aria-selected={mode === "counter"}
-            onClick={() => setMode("counter")}
+            to="/counter"
+            aria-current={mode === "counter" ? "page" : undefined}
           >
             <span>02</span>
-            21 棋手克制
-          </button>
-        </div>
+            棋手克制
+          </Link>
+        </nav>
 
         {mode === "strategy" ? (
           <>
@@ -617,7 +651,7 @@ export function GuidePage() {
               ))}
             </div>
             <p className="guide-phase-note">
-              焚决节奏按 1–5 / 6–11 / 12+ 回合划分，与主罗盘的通用阶段不同；这里展示的是打法节奏，不是阵容页的阶段筛选。
+              焚决节奏按 1–5 / 6–11 / 12+ 回合划分，这里展示的是可以直接执行的打法节奏。
             </p>
             <StrategyContent tab={strategyTab} />
           </>
@@ -629,7 +663,9 @@ export function GuidePage() {
           <p>
             内容整合自《嫦小娥·焚决上分打法》与《王者万象棋 21 棋手阵容克制全攻略》，原作者：牧遥。
           </p>
-          <Link to="/">返回阵容罗盘 →</Link>
+          <Link to={mode === "strategy" ? "/counter" : "/strategy"}>
+            {mode === "strategy" ? "查看棋手克制" : "查看焚决打法"} →
+          </Link>
         </footer>
       </main>
     </>

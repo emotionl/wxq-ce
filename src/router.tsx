@@ -80,13 +80,7 @@ const indexRoute = createRoute({
   path: "/",
   beforeLoad: () => {
     throw redirect({
-      to: "/phase/$phase",
-      params: { phase: "early" },
-      search: {
-        hero: "苏烈",
-        route: "hailukong",
-        round: 1,
-      },
+      to: "/strategy",
     });
   },
 });
@@ -113,45 +107,25 @@ const phaseRoute = createRoute({
       return Number.isFinite(value) ? Math.trunc(value) : undefined;
     })(),
   }),
-  beforeLoad: ({ params, search }) => {
-    if (!isPhaseKey(params.phase)) {
-      throw redirect({
-        to: "/phase/$phase",
-        params: { phase: "early" },
-        search: {
-          hero: "苏烈",
-          route: "hailukong",
-          round: 1,
-        },
-        replace: true,
-      });
-    }
-
-    const resolved = resolvePhaseState(params.phase, search);
-    if (
-      search.hero !== resolved.heroToken ||
-      search.route !== resolved.lineupId ||
-      search.round !== resolved.round
-    ) {
-      throw redirect({
-        to: "/phase/$phase",
-        params: { phase: params.phase },
-        search: {
-          hero: resolved.heroToken,
-          route: resolved.lineupId,
-          round: resolved.round,
-        },
-        replace: true,
-      });
-    }
+  beforeLoad: () => {
+    throw redirect({
+      to: "/strategy",
+      replace: true,
+    });
   },
   component: PhasePage,
 });
 
-const guideRoute = createRoute({
+const strategyRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: "/guide",
-  component: GuidePage,
+  path: "/strategy",
+  component: () => <GuidePage mode="strategy" />,
+});
+
+const counterRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/counter",
+  component: () => <GuidePage mode="counter" />,
 });
 
 const catchAllRoute = createRoute({
@@ -159,13 +133,7 @@ const catchAllRoute = createRoute({
   path: "$",
   beforeLoad: () => {
     throw redirect({
-      to: "/phase/$phase",
-      params: { phase: "early" },
-      search: {
-        hero: "苏烈",
-        route: "hailukong",
-        round: 1,
-      },
+      to: "/strategy",
       replace: true,
     });
   },
@@ -174,7 +142,8 @@ const catchAllRoute = createRoute({
 const routeTree = rootRoute.addChildren([
   indexRoute,
   phaseRoute,
-  guideRoute,
+  strategyRoute,
+  counterRoute,
   catchAllRoute,
 ]);
 

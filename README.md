@@ -23,12 +23,12 @@ npm run build
 
 ## Routes
 
-- `/phase/early`
-- `/phase/mid`
-- `/phase/late`
-- `/guide`：焚决打法与 21 棋手克制速查
+- `/strategy`：焚决上分打法
+- `/counter`：21 棋手克制速查
 
-阶段、起手英雄与当前阵容都保存在 URL search 参数中：
+`/` 会跳转到 `/strategy`。阶段路线页面暂时保留在代码中，但相关入口已隐藏，旧阶段链接会重定向到 `/strategy`。
+
+阶段页面的筛选状态仍保存在 URL search 参数中，方便以后重新开放：
 
 ```text
 /phase/early?hero=苏烈&route=hailukong&round=1
@@ -36,10 +36,10 @@ npm run build
 
 ## Guide
 
-`/guide` 整合两份攻略文档：
+对局手册拆分为两个可直接访问的路由：
 
-- 嫦小娥焚决上分打法
-- 王者万象棋 21 棋手阵容克制全攻略
+- `/strategy`：嫦小娥焚决上分打法
+- `/counter`：王者万象棋 21 棋手阵容克制全攻略
 
 支持阶段切换、棋手搜索、七组筛选，以及桌面端侧栏和移动端详情弹层。
 

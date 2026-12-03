@@ -24,8 +24,8 @@ export function Topbar({ onOpenRules }: TopbarProps) {
         <a className="topbar-nav-link" href="#lineupTitle">
           阵容列表
         </a>
-        <Link className="topbar-nav-link" to="/guide">
-          焚决手册
+        <Link className="topbar-nav-link" to="/strategy">
+          焚决上分打法
         </Link>
       </nav>
 
@@ -33,9 +33,9 @@ export function Topbar({ onOpenRules }: TopbarProps) {
         <span className="version-chip">
           <i aria-hidden="true" /> 11 月版本
         </span>
-        <Link className="ghost-button guide-link" to="/guide">
-          <span className="guide-link-long">焚决手册</span>
-          <span className="guide-link-short">手册</span>
+        <Link className="ghost-button guide-link" to="/strategy">
+          <span className="guide-link-long">焚决上分打法</span>
+          <span className="guide-link-short">打法</span>
         </Link>
         <button
           className="primary-button topbar-primary"

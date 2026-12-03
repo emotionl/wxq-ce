@@ -24,6 +24,10 @@
   display: none;
 }
 
+.topbar .guide-mode-switch {
+  display: none;
+}
+
 .guide-shell {
   width: min(1280px, 100%);
   margin: 0 auto;
@@ -111,7 +115,7 @@
   backdrop-filter: blur(18px);
 }
 
-.guide-mode-tabs button {
+.guide-mode-tabs a {
   display: inline-flex;
   min-height: 36px;
   align-items: center;
@@ -123,6 +127,7 @@
   color: var(--ink-subtle);
   font-size: 13px;
   font-weight: 500;
+  text-decoration: none;
   cursor: pointer;
   transition:
     background 140ms ease,
@@ -130,18 +135,18 @@
     color 140ms ease;
 }
 
-.guide-mode-tabs button span {
+.guide-mode-tabs a span {
   color: var(--ink-tertiary);
   font-family: var(--font-mono);
   font-size: 10px;
 }
 
-.guide-mode-tabs button:hover {
+.guide-mode-tabs a:hover {
   background: var(--surface-1);
   color: var(--ink);
 }
 
-.guide-mode-tabs button.is-active {
+.guide-mode-tabs a.is-active {
   border-color: var(--hairline-strong);
   background: var(--surface-2);
   color: var(--ink);
@@ -1086,6 +1091,12 @@
   }
 }
 
+@media (max-width: 900px) {
+  .topbar .guide-mode-switch {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 840px) {
   .guide-shell {
     padding: 16px 18px 36px;
@@ -1133,7 +1144,7 @@
     display: none;
   }
 
-  .guide-mode-tabs button {
+  .guide-mode-tabs a {
     min-width: max-content;
     min-height: 44px;
     padding: 0 13px;
